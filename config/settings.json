@@ -1,0 +1,18 @@
+{
+  "quarantine_dir": "/var/quarantine/usb_scanner",
+  "report_dir": "~/.usb_scanner/reports",
+  "log_file": "/var/log/usb_scanner.log",
+  "scan_timeout_seconds": 120,
+  "dangerous_extensions": [
+    ".exe", ".com", ".pif", ".scr", ".bat", ".cmd",
+    ".vbs", ".vbe", ".js", ".jse", ".wsf", ".wsh",
+    ".msi", ".msp", ".msc", ".cpl", ".dll", ".sys",
+    ".ps1", ".ps2", ".psm1", ".psd1", ".hta", ".lnk", ".reg",
+    ".sh", ".elf", ".bin", ".run", ".deb", ".rpm", ".appimage",
+    ".py", ".pl", ".rb", ".php", ".jar"
+  ],
+  "clamdscan_socket": "/var/run/clamav/clamd.ctl",
+  "db_path": "~/.usb_scanner/history.db",
+  "clamd_fallback": true,
+  "notify_send_enabled": true
+}

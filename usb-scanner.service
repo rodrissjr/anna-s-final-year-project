@@ -1,0 +1,39 @@
+[Unit]
+Description=USB Malware Scanner [0116] — Background Daemon
+Documentation=file:///opt/usb_malware_scanner/README.md
+# Start after the udev device manager and multi-user target are ready
+After=multi-user.target systemd-udevd.service clamav-daemon.service
+# Depend on clamav-daemon being running for fast clamdscan access
+Wants=clamav-daemon.service
+
+[Service]
+Type=simple
+# Run as root: required for udev events and quarantine directory access
+User=root
+Group=root
+
+# Full path to the daemon script installed by install.sh
+ExecStart=/usr/bin/python3 /opt/usb_malware_scanner/daemon.py
+
+# Restart automatically if the daemon crashes
+Restart=always
+RestartSec=5
+
+# Working directory for the daemon
+WorkingDirectory=/opt/usb_malware_scanner
+
+# Capture daemon stdout/stderr in the systemd journal
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=usb-scanner
+
+# Environment variables
+Environment=PYTHONUNBUFFERED=1
+
+# Send SIGTERM on stop; wait 10 seconds before SIGKILL
+TimeoutStopSec=10
+KillMode=control-group
+
+[Install]
+# Enable for all login targets — starts at boot in multi-user mode
+WantedBy=multi-user.target
